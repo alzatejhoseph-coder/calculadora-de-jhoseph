@@ -1,0 +1,90 @@
+body{
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    background: linear-gradient(to right, rgb(115, 1, 138), black, rgb(115, 1, 138));
+    font-family: Arial, sans-serif;
+}
+.calculadora-grilla{
+    display: grid;
+    grid-template-columns: repeat(5, 80px);
+    grid-template-rows: minmax(120px, auto) repeat(6, 80px);
+    gap: 12px;
+    padding: 20px;
+    border-radius: 30px;
+    background: rgba(0,0,0,0.6);
+    box-shadow: 0 10px 30px rgba(138, 7, 199, 0.6);
+}
+
+
+.output{
+    grid-column: 1 / -1;
+    background: black;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+
+.display{
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #00ffcc;
+    font-size: 2.5rem;
+    text-align: right;
+    font-family: monospace;
+}
+.calculadora-grilla button{
+    border: none;
+    border-radius: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    background: rgba(255,255,255,0.9);
+    transition: 0.2s;
+}
+.calculadora-grilla button:active{
+    transform: scale(0.9);
+}
+button[name="data-operator"]{
+    background: rgb(115, 1, 138);
+    color: white;
+}
+button[name="data-igual"]{
+    grid-column: 1 / -1;  
+    height: 80px;
+    background: rgb(115, 1, 138);
+    color: white;
+    font-size: 2rem;
+}
+.historial{
+    width: 250px;
+    min-height: 400px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 20px;
+    padding: 20px;
+    color: white;
+}
+
+
+#historial{
+    max-height: 300px;
+    overflow-y: auto;
+}
+@media (max-width: 600px){
+    body{
+        flex-direction: column;
+    }
+
+
+    .calculadora-grilla{
+        transform: scale(0.9);
+    }
+
+
+    .historial{
+        width: 90%;
+    }
+}
